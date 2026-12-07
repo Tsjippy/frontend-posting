@@ -133,8 +133,11 @@ function allowedToEdit($post)
 {
     if(
         (
-            isset($_POST['_wpnonce']) && 
-            !TSJIPPY\verifyNonce('_wpnonce', 'wp_rest')
+            !is_user_logged_in() ||
+            (
+                isset($_POST['_wpnonce']) && 
+                !TSJIPPY\verifyNonce('_wpnonce', 'wp_rest')
+            )
         )
     ){
         return false;

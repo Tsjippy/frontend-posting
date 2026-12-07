@@ -15,7 +15,7 @@ class FrontEndContent
     public int|WP_Error|null|string $postId;
     public \WP_User $user;
     public \WP_Post|null $post;
-    public string $postType;
+    public string|null $postType;
     public string $name;
     public string $postTitle;
     public array $postCategory;
@@ -439,15 +439,15 @@ class FrontEndContent
     {
         //Load existing post data
         if (is_numeric($this->postId)) {
-            $this->post            = get_post($this->postId);
+            $this->post = get_post($this->postId);
 
             if ($this->post->post_status == 'inherit') {
-                $this->orgPost         = get_post($this->post->post_parent);
+                $this->orgPost      = get_post($this->post->post_parent);
                 while ($this->orgPost->post_status == 'inherit') {
-                    $this->orgPost    = get_post($this->orgPost->post_parent);
+                    $this->orgPost  = get_post($this->orgPost->post_parent);
                 }
 
-                $this->postParent    = $this->orgPost->post_parent;
+                $this->postParent   = $this->orgPost->post_parent;
                 $this->postType     = $this->orgPost->post_type;
             } else {
                 // Check if there are pending changes
