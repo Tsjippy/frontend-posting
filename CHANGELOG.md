@@ -6,6 +6,7 @@
 ### Changed
 
 ### Fixed
+- security bug
 
 ### Updated
 
