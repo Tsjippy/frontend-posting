@@ -6,9 +6,14 @@
 ### Changed
 
 ### Fixed
-- security bug
 
 ### Updated
+
+## [11.0.5] - 2026-12-29
+
+
+### Fixed
+- security bug
 
 ## [11.0.4] - 2026-12-27
 
