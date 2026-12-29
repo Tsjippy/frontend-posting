@@ -212,8 +212,7 @@ function restApiInit()
                 return $frontEndContent->changePostType(TSJIPPY\sanitize($_POST['post-type-selector']));
             },
             'permission_callback'     => function () {
-                $frontEndContent    = new FrontEndContent();
-                return $frontEndContent->fullrights;
+                return allowedToEdit((int) $_POST['post-id']);
             },
             'args'                    => array(
                 'post-id'        => array(

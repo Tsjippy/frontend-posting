@@ -125,19 +125,17 @@ function safeStyles($styles)
 /**
  * Checks if the current user is allowed to edit a post
  *
- * @param object|int $post      The post object or post ID to check pass false for new post
+ * @param object|int $post  The post object or post ID to check pass false for new post
  *
- * @return    boolean            True if allowed
+ * @return    boolean       True if allowed
  */
 function allowedToEdit($post)
 {
     if(
+        !is_user_logged_in() ||
         (
-            !is_user_logged_in() ||
-            (
-                isset($_POST['_wpnonce']) && 
-                !TSJIPPY\verifyNonce('_wpnonce', 'wp_rest')
-            )
+            isset($_POST['_wpnonce']) && 
+            !TSJIPPY\verifyNonce('_wpnonce', 'wp_rest')
         )
     ){
         return false;
