@@ -6,6 +6,7 @@
 ### Changed
 
 ### Fixed
+- escaping bug
 
 ### Updated
 
