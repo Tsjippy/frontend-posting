@@ -142,7 +142,7 @@ class FrontEndContent
             $currentEditingUser = wp_check_post_lock($this->postId);
             if (is_numeric($currentEditingUser)) {
                 header("Refresh: 30;");
-                return "<div class='error' id='    '>" . wp_kses_post(get_userdata($currentEditingUser)->display_name) . " is currently editing this {$this->postType}, please wait.<br>We will refresh this page every 30 seconds to see if you can go ahead.</div>";
+                return "<div class='error' id='    '>" . wp_kses_post(get_userdata($currentEditingUser)->display_name) . " is currently editing this " . esc_html($this->postType) . ", please wait.<br>We will refresh this page every 30 seconds to see if you can go ahead.</div>";
             }
 
             //Current time minus last modified time
