@@ -6,9 +6,14 @@
 ### Changed
 
 ### Fixed
-- escaping bug
 
 ### Updated
+
+## [11.0.6] - 2026-12-30
+
+
+### Fixed
+- escaping bug
 
 ## [11.0.5] - 2026-12-29
 
