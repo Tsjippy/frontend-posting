@@ -4,11 +4,16 @@
 ### Added
 
 ### Changed
-- recreate default page when missing
 
 ### Fixed
 
 ### Updated
+
+## [11.1.0] - 2027-01-01
+
+
+### Changed
+- recreate default page when missing
 
 ## [11.0.9] - 2026-12-31
 
