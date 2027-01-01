@@ -37,6 +37,18 @@ class AdminMenu extends ADMIN\SubAdminMenu
     {
         global $wp_roles;
 
+        foreach(['front-end-post-page', "pending-posts-page"] as $key){
+            addElement(
+                'input', 
+                $parent, 
+                [
+                    'type' => 'hidden',
+                    "name" => $key,
+                    "value" => $this->settings[$key] ?? "",
+                ]
+            );
+        }
+
         //Get all available roles
         $userRoles    = $wp_roles->role_names;
 
@@ -47,7 +59,7 @@ class AdminMenu extends ADMIN\SubAdminMenu
             $this->settings['content-manager-roles']    = [];
         }
 
-        addElement('label', $parent, [], 'Content manager role(s)');
+        addElement('h4', $parent, [], 'Content manager role(s)');
 
         $select = addElement('select', $parent, ['name' => 'content-manager-roles[]', 'multiple' => 'multiple']);
 
