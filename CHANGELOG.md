@@ -4,6 +4,7 @@
 ### Added
 
 ### Changed
+- recreate default page when missing
 
 ### Fixed
 
