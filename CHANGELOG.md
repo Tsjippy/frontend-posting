@@ -6,6 +6,7 @@
 ### Changed
 
 ### Fixed
+- keep auto-created pages on settings save
 
 ### Updated
 
