@@ -6,14 +6,9 @@
 ### Changed
 
 ### Fixed
+- keep auto-created pages on settings save
 
 ### Updated
-
-## [11.1.1] - 2027-01-01
-
-
-### Fixed
-- keep auto-created pages on settings save
 
 ## [11.1.0] - 2027-01-01
 
