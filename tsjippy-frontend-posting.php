@@ -75,11 +75,11 @@ function createDefaultPages($returnKey=''){
     $settings    = SETTINGS;
 
     // Create frontend posting page
-    if(!isset($settings['front-end-post-page'])){
+    if(!isset($settings['front-end-post-page']) || !get_post($settings['front-end-post-page'])){
         $settings['front-end-post-page']    = TSJIPPY\ADMIN\createDefaultPage('Add content', '<!-- wp:tsjippy-frontend-posting/front-end-posting /-->');
     }
     
-    if(!isset($settings['pending-posts-page'])){
+    if(!isset($settings['pending-posts-page']) || !get_post($settings['pending-posts-page'])){
         $settings['pending-posts-page']     = TSJIPPY\ADMIN\createDefaultPage('Pending Posts', '<!-- wp:tsjippy-frontend-posting/pending-posts /-->');
     }
 
