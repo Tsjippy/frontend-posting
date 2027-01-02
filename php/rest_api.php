@@ -71,7 +71,7 @@ function restApiInit()
             'methods'                 => 'POST',
             'callback'                 => __NAMESPACE__ . '\submitPost',
             'permission_callback'     => function () {
-                return allowedToEdit((int) $_POST['post-id'] ?? false);
+                return allowedToEdit((int) $_REQUEST['post-id'] ?? false);
             },
             'args'                    => array(
                 'post-type'        => array(
@@ -132,8 +132,8 @@ function restApiInit()
                 $frontEndContent    = new FrontEndContent();
                 return $frontEndContent->archivePost();
             },
-            'permission_callback'     => function () {
-                return allowedToEdit($_REQUEST['post-id']);
+            'permission_callback'     => function ($param) {
+                return allowedToEdit($param->get_param('post-id'));
             },
             'args'                    => array(
                 'post-id'        => array(
@@ -152,12 +152,12 @@ function restApiInit()
         '/refresh_post_lock',
         array(
             'methods'                 => 'POST',
-            'callback'                 => function () {
+            'callback'                 => function ($param) {
                 try {
                     if (!function_exists('wp_set_post_lock')) {
                         include_once ABSPATH . 'wp-admin/includes/post.php';
                     }
-                    wp_set_post_lock((int) $_POST['post-id']);
+                    wp_set_post_lock((int) $param->get_param('post-id'));
                     return 'Succes';
                 } catch (\Exception $e) {
                     return $e;
@@ -212,7 +212,31 @@ function restApiInit()
                 return $frontEndContent->changePostType(TSJIPPY\sanitize($_POST['post-type-selector']));
             },
             'permission_callback'     => function () {
-                return allowedToEdit((int) $_POST['post-id']);
+                $post = get_post( (int) $_POST['post-id']);
+                $target_obj = get_post_type_object( $_POST['post-type-selector']);
+
+                // Bail if post or target post type doesn't exist
+                if ( ! $post || ! $target_obj ) {
+                    return false;
+                }
+
+                // 1. Can the user edit and remove the original post?
+                // (Using delete_post ensures they have authority to remove it from the old type)
+                if ( ! current_user_can( 'edit_post', $post->ID ) || ! current_user_can( 'delete_post', $post->ID ) ) {
+                    return false;
+                }
+
+                // 2. Can the user create items in the new post type?
+                if ( ! current_user_can( $target_obj->cap->create_posts ) ) {
+                    return false;
+                }
+
+                // 3. If the post is currently published, can they publish in the new post type?
+                if ( 'publish' === $post->post_status && ! current_user_can( $target_obj->cap->publish_posts ) ) {
+                    return false;
+                }
+
+                return true;
             },
             'args'                    => array(
                 'post-id'        => array(
@@ -238,8 +262,8 @@ function restApiInit()
         array(
             'methods'                 => 'POST',
             'callback'                => __NAMESPACE__ . '\sendForm',
-            'permission_callback'     => function () {
-                return allowedToEdit($_REQUEST['post-id']);
+            'permission_callback'     => function ($param) {
+                return allowedToEdit($param->get_param('post-id'));
             },
             'args'                    => array(
                 'post-id'        => array(
