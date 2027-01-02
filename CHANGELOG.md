@@ -4,12 +4,19 @@
 ### Added
 
 ### Changed
+
+### Fixed
+
+### Updated
+
+## [11.1.2] - 2027-01-02
+
+
+### Changed
 - allowedToEdit logic
 
 ### Fixed
 - keep auto-created pages on settings save
-
-### Updated
 
 ## [11.1.0] - 2027-01-01
 
