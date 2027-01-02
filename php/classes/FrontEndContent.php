@@ -83,7 +83,6 @@ class FrontEndContent
      */
     private function processRequestParams()
     {
-
         $this->postType     = TSJIPPY\sanitize($_REQUEST['type'] ?? 'post');
         $this->postType     = TSJIPPY\sanitize($_REQUEST['post-type'] ?? $this->postType);
 
