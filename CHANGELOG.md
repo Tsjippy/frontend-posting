@@ -4,6 +4,7 @@
 ### Added
 
 ### Changed
+- allowedToEdit logic
 
 ### Fixed
 - keep auto-created pages on settings save
